@@ -1,0 +1,7 @@
+node_modules
+dist
+mta_archives
+approuter/resources
+.env
+.env.local
+.DS_Store

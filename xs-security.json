@@ -1,0 +1,31 @@
+{
+  "xsappname": "rtor-budget-transfer",
+  "tenant-mode": "dedicated",
+  "description": "Security configuration for R to R Budget Transfer",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Requester",
+      "description": "Create and track R to R budget transfers"
+    },
+    {
+      "name": "$XSAPPNAME.Approver",
+      "description": "Approve or reject R to R budget transfers"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "RtoRRequester",
+      "description": "R to R budget transfer requester",
+      "scope-references": [
+        "$XSAPPNAME.Requester"
+      ]
+    },
+    {
+      "name": "RtoRApprover",
+      "description": "R to R budget transfer approver",
+      "scope-references": [
+        "$XSAPPNAME.Approver"
+      ]
+    }
+  ]
+}

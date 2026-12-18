@@ -1,0 +1,52 @@
+_schema-version: "3.1"
+ID: rtor-budget-transfer
+version: 1.0.0
+
+modules:
+  - name: rtor-budget-transfer-ui
+    type: html5
+    path: ./
+    build-parameters:
+      builder: custom
+      commands:
+        - npm ci --no-audit --no-fund
+        - npm run build
+        - rm -rf ./approuter/resources
+        - mkdir -p ./approuter/resources
+        - cp -r dist/. ./approuter/resources/
+      build-result: dist
+      supported-platforms: []
+
+  - name: rtor-budget-transfer-approuter
+    type: approuter.nodejs
+    path: ./approuter
+    build-parameters:
+      requires:
+        - name: rtor-budget-transfer-ui
+          artifacts: []
+    parameters:
+      memory: 256M
+      disk-quota: 512M
+      # routes:
+      #   - route: rtor-budget-transfer.cfapps.in30.hana.ondemand.com
+    requires:
+      - name: rtor-budget-transfer-xsuaa-service
+      - name: rtor-budget-transfer-destination-service
+    provides:
+      - name: rtor-budget-transfer-approuter-api
+        properties:
+          url: ${default-url}
+
+resources:
+  - name: rtor-budget-transfer-xsuaa-service
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+
+  - name: rtor-budget-transfer-destination-service
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite

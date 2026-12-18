@@ -1,0 +1,65 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    fontFamily: {
+      sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+    },
+    // Format A type scale: 32 / 24 / 20 / 18 / 16 / 14 / 12
+    fontSize: {
+      xs: ['12px', '16px'],
+      sm: ['14px', '20px'],
+      base: ['16px', '24px'],
+      lg: ['18px', '26px'],
+      xl: ['20px', '28px'],
+      '2xl': ['24px', '32px'],
+      '3xl': ['32px', '40px'],
+    },
+    extend: {
+      colors: {
+        navy: '#0b1f4d',
+        page: '#EEF3FA',
+        ink: '#0B1B3F',
+        sub: '#2a3858',
+        muted: '#5B6474',
+        line: { DEFAULT: '#dfe6f3', soft: '#eef2f9', hover: '#9db4ec' },
+        head: '#fafbfd',
+        readonly: '#f5f7fb',
+        hover: '#f7faff',
+        selected: '#f3f7ff',
+        brand: { DEFAULT: '#1E40AF', dark: '#17348f', light: '#3b6ef0', tint: '#E8F0FE', line: '#c7d7fe' },
+        approve: { DEFAULT: '#1a56db', dark: '#1747b8' },
+        ok: { DEFAULT: '#067647', bg: '#ecfdf3', line: '#abefc6' },
+        bad: { DEFAULT: '#b42318', bg: '#fef3f2', line: '#fecdca' },
+        warn: { DEFAULT: '#93370d', bg: '#fffaeb', line: '#fedf89', mark: '#b54708' },
+        teal: { DEFAULT: '#0b6470', bg: '#e6f6f8', line: '#b5e3ea' },
+      },
+      borderRadius: { DEFAULT: '8px' },
+      boxShadow: {
+        card: '0 1px 2px rgba(11,27,63,.05)',
+        pop: '0 12px 34px rgba(11,27,63,.18)',
+        bar: '0 8px 24px rgba(11,27,63,.12)',
+        kpi: '0 10px 28px rgba(40,24,130,.22)',
+      },
+      backgroundImage: {
+        primary: 'linear-gradient(135deg,#1e40af,#2f5be0)',
+        'primary-dark': 'linear-gradient(135deg,#17348f,#2447c8)',
+        tile: 'linear-gradient(135deg,#1e40af,#3b6ef0)',
+        kpi: 'radial-gradient(35% 35% at 90% 5%,rgba(34,211,238,.35),transparent 70%),radial-gradient(40% 40% at 5% 100%,rgba(139,92,246,.4),transparent 70%),linear-gradient(155deg,#0c1240,#1b1259 60%,#0d2660)',
+        'kpi-icon': 'linear-gradient(135deg,#8b5cf6,#22d3ee)',
+        'kpi-bar': 'linear-gradient(90deg,#60a5fa,#22d3ee)',
+        next: 'linear-gradient(120deg,#eef4ff,#f8faff)',
+        drop: 'linear-gradient(180deg,#f6f9ff,#eef4ff)',
+      },
+      keyframes: {
+        rise: { from: { opacity: 0, transform: 'translateY(8px)' } },
+        fade: { from: { opacity: 0 } },
+        pop: { from: { opacity: 0, transform: 'scale(.96)' } },
+        'slide-in': { from: { transform: 'translateX(100%)' } },
+        flash: { '0%,60%': { backgroundColor: '#E8F0FE' }, '100%': { backgroundColor: 'transparent' } },
+      },
+      animation: { rise: 'rise .2s ease-out', fade: 'fade .3s ease-out', pop: 'pop .2s ease-out', 'slide-in': 'slide-in .28s cubic-bezier(.2,.8,.2,1)', flash: 'flash 1.8s' },
+    },
+  },
+  plugins: [],
+};
