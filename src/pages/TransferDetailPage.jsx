@@ -42,7 +42,7 @@ function RequestSummarySection({ transfer, open, onToggle, onShowHistory, onOpen
   const facts = [
     ['Transfer number', transfer.id],
     ['Transfer type', `${transfer.type} department`],
-    ['Transfer between', nodeTypeLabel(transfer.nodeType || nodeTypeOfItem(transfer.from.commitmentItem))],
+    ['Transfer node', nodeTypeLabel(transfer.nodeType || nodeTypeOfItem(transfer.from.commitmentItem))],
     ['Reason code', transfer.reasonCode],
     ['Requested by', transfer.requestedBy],
     ['From', describeNode(transfer.from)],
@@ -65,7 +65,7 @@ function RequestSummarySection({ transfer, open, onToggle, onShowHistory, onOpen
         </span>
       )}
     >
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 p-6 max-md:p-4">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 p-6 max-md:p-4">
         {facts.map(([label, value]) => (
           <Field key={label} id={`summary-${label}`} label={label} readOnly><ReadValue value={value} /></Field>
         ))}

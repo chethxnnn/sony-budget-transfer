@@ -70,7 +70,7 @@ function validateBlock(side, block, nodeType, errors) {
   else if (!getFundCenter(fundCenter)) errors[`${side}.fundCenter`] = 'Select a fund center from the list.';
   else if (fundType && !isValidFundCenter(fundType, fundCenter)) errors[`${side}.fundCenter`] = 'This fund center is not mapped to the selected fund type.';
 
-  if (!nodeType) errors[`${side}.commitmentItem`] = 'Choose R to R or O to O first.';
+  if (!nodeType) errors[`${side}.commitmentItem`] = 'Select the transfer node first.';
   else if (!commitmentItem) errors[`${side}.commitmentItem`] = 'Select the commitment item.';
   else if (!getCommitmentItem(commitmentItem)) errors[`${side}.commitmentItem`] = 'Select a commitment item from the list.';
   else if (!errors[`${side}.fundCenter`] && fundType && !isValidCommitmentItem(nodeType, fundType, fundCenter, commitmentItem)) {
@@ -94,7 +94,7 @@ function validateYears(form, years, errors) {
 export function validateTransfer(form, years) {
   const errors = {};
 
-  if (!form.nodeType) errors.nodeType = 'Choose R to R or O to O.';
+  if (!form.nodeType) errors.nodeType = 'Select the transfer node.';
   if (!form.reasonCode) errors.reasonCode = 'Select the reason code.';
   if (!form.description.trim()) errors.description = 'Enter the request description.';
   else if (SPECIAL_CHARACTERS.test(form.description)) errors.description = 'Remove special characters such as \\ / : * ? " < > | # + % &.';

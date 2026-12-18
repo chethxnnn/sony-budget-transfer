@@ -101,7 +101,7 @@ export default function Header({ user, navItems, activeKey, onNavigate, notifica
           trigger={(props) => <button type="button" className={iconButton} aria-label="Help" {...props}><CircleHelp size={18} aria-hidden="true" /></button>}
         >
           <div className="border-b border-line px-4 py-2.5 font-semibold">How budget transfers work</div>
-          <p className="px-4 pt-2.5 text-xs">Choose R to R or O to O first. Only commitment items of that kind are offered, and R to O transfers aren’t allowed.</p>
+          <p className="px-4 pt-2.5 text-xs">Select the transfer node (R to R or O to O) first. Only commitment items of that kind are offered, and R to O transfers aren’t allowed.</p>
           <p className="px-4 py-2.5 text-xs">Transfers within one department are posted on submit. Transfers between departments go to the sending department head for approval.</p>
           <p className="px-4 pb-2.5 text-xs text-muted">Both fund centers must be in the same FM area, and the amount for each year can’t exceed the budget available.</p>
         </Menu>

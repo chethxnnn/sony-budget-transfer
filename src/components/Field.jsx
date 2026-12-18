@@ -1,5 +1,5 @@
 // Boxed field from the HTML design: label row on top, input below, message underneath.
-export default function Field({ id, label, required, auto, note, error, readOnly, wide, children }) {
+export default function Field({ id, label, required, auto, note, error, readOnly, wide, className = '', children }) {
   const tone = error
     ? 'border-bad bg-bad-bg'
     : readOnly
@@ -8,7 +8,7 @@ export default function Field({ id, label, required, auto, note, error, readOnly
   const hint = (required && 'Required') || (auto && 'Auto') || note;
 
   return (
-    <div className={`relative rounded border-[1.5px] px-3.5 py-2.5 transition-colors ${tone} ${wide ? 'col-span-full' : ''}`}>
+    <div className={`relative rounded border-[1.5px] px-3.5 py-2.5 transition-colors ${tone} ${wide ? 'col-span-full' : ''} ${className}`}>
       <label htmlFor={readOnly ? undefined : id} className="flex justify-between text-xs font-semibold text-sub">
         {label}
         {hint && <em className={`not-italic font-medium ${auto ? 'text-muted' : 'text-brand'}`}>{hint}</em>}

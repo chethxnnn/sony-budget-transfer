@@ -77,7 +77,7 @@ export const pageOf = (rows, page, pageSize) => rows.slice((page - 1) * pageSize
 const CSV_COLUMNS = [
   ['Transfer number', (r) => r.id],
   ['Type', (r) => (r.type ? `${r.type}-department` : '')],
-  ['Transfer between', (r) => r.between],
+  ['Transfer node', (r) => r.between],
   ['From fund center', (r) => r.from.fundCenter],
   ['From department', (r) => r.from.department],
   ['From commitment item', (r) => r.from.commitmentItem],

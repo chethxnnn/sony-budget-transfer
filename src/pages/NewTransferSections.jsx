@@ -8,15 +8,18 @@ import { Stepper } from '../components/Workflow.jsx';
 import { previewSteps } from '../services/approvalRules.js';
 import { formatAmount, formatCurrency } from '../services/format.js';
 import {
-  budgetFor, commitmentItemsFor, FUND_TYPES, fundCentersFor, isValidCommitmentItem, isValidFundCenter, REASON_CODES, REQUESTERS,
+  budgetFor, commitmentItemsFor, FUND_TYPES, NODE_TYPES, fundCentersFor, isValidCommitmentItem, isValidFundCenter, REASON_CODES, REQUESTERS,
 } from '../services/masterDataService.js';
 
 // The four form sections of the New transfer page, in screen order.
 
-export function RequestDetailsSection({ form, errors, setField, done, transferType, postingInfo, open, onToggle }) {
+export function RequestDetailsSection({ form, errors, setField, onNodeType, done, transferType, postingInfo, open, onToggle }) {
   return (
     <Section id="section-request" number={1} title="Request details" done={done} status={done ? 'Complete' : 'Open'} open={open} onToggle={onToggle}>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 p-6 max-md:p-4">
+      <div className="grid gap-4 p-6 md:grid-cols-2 lg:grid-cols-4 max-md:p-4">
+        <Field id="nodeType" label="Transfer node" required error={errors.nodeType}>
+          <Picker id="nodeType" options={NODE_TYPES} value={form.nodeType} onChange={onNodeType} error={errors.nodeType} />
+        </Field>
         <Field id="reasonCode" label="Reason code" required error={errors.reasonCode}>
           <Picker id="reasonCode" options={REASON_CODES} value={form.reasonCode} onChange={(v) => setField('reasonCode', v)} error={errors.reasonCode} />
         </Field>
@@ -29,10 +32,10 @@ export function RequestDetailsSection({ form, errors, setField, done, transferTy
         <Field id="transferType" label="Transfer type" auto readOnly>
           <ReadValue value={transferType && `${transferType} department`} placeholder="Set by the fund centers" />
         </Field>
-        <PostingInfo info={postingInfo} />
-        <Field id="details" label="Detailed description" required wide error={errors.details}>
+        <Field id="details" label="Detailed description" required className="lg:col-span-3" error={errors.details}>
           <textarea id="details" rows={3} className={`${inputClass} resize-y`} value={form.details} onChange={(e) => setField('details', e.target.value)} aria-invalid={!!errors.details} aria-describedby="details-msg" />
         </Field>
+        <PostingInfo info={postingInfo} />
       </div>
     </Section>
   );
@@ -43,7 +46,7 @@ export function TransferDetailsSection({
 }) {
   return (
     <Section id="section-transfer" number={2} title="Transfer details" done={done} status={done ? 'Complete' : 'Open'} open={open} onToggle={onToggle}>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 p-6 max-md:p-4">
+      <div className="grid gap-4 md:grid-cols-3 p-6 max-md:p-4">
         <FundBlock side="from" heading="Request from" nodeType={form.nodeType} block={form.from} errors={errors} onChange={(field, v) => setBlockField('from', field, v)} />
         <FundBlock side="to" heading="Request to" nodeType={form.nodeType} block={form.to} errors={errors} onChange={(field, v) => setBlockField('to', field, v)} />
       </div>
@@ -63,7 +66,7 @@ function FundBlock({ side, heading, nodeType, block, errors, onChange }) {
   const id = (field) => `${side}-${field}`;
   const error = (field) => errors[`${side}.${field}`];
   const fundCenterChosen = isValidFundCenter(fundType, fundCenter);
-  const itemPlaceholder = !nodeType ? 'Choose R to R or O to O first' : fundCenterChosen ? '' : 'Select the fund center first';
+  const itemPlaceholder = !nodeType ? 'Select the transfer node first' : fundCenterChosen ? '' : 'Select the fund center first';
 
   return (
     <>

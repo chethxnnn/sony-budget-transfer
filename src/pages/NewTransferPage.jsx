@@ -7,7 +7,7 @@ import { MAX_FISCAL_YEAR } from '../config/app.js';
 import PageLayout from '../layouts/PageLayout.jsx';
 import { approverFor, transferTypeOf } from '../services/approvalRules.js';
 import { formatCurrency, plural, sumAmounts } from '../services/format.js';
-import { NODE_TYPES, nodeTypeLabel, postingInfoFor } from '../services/masterDataService.js';
+import { nodeTypeLabel, postingInfoFor } from '../services/masterDataService.js';
 import {
   hasErrorIn, REQUEST_FIELDS, TRANSFER_FIELDS, validateTransfer, withBlockField, withNodeType,
 } from '../services/transferRules.js';
@@ -19,11 +19,8 @@ import {
 const ALL_SECTIONS = (isOpen) => ({ request: isOpen, transfer: isOpen, attachments: isOpen, approval: isOpen });
 
 function nextStepFor(requestDone, transferDone, errors) {
-  if (errors.nodeType) {
-    return { section: 'request', sectionId: 'section-request', title: 'Choose R to R or O to O', text: 'This decides which commitment items you can pick in Transfer details.', railHint: 'Choose the transfer between first' };
-  }
   if (!requestDone) {
-    const hint = errors.reasonCode || errors.description || errors.requestedBy || errors.details || '';
+    const hint = errors.nodeType || errors.reasonCode || errors.description || errors.requestedBy || errors.details || '';
     return { section: 'request', sectionId: 'section-request', title: 'Complete request details', text: hint, railHint: 'Request details are open' };
   }
   if (!transferDone) {
@@ -32,48 +29,20 @@ function nextStepFor(requestDone, transferDone, errors) {
   return { section: 'approval', sectionId: 'section-approval', title: 'Ready to submit', text: 'Review the approval flow below, then choose Submit transfer.', railHint: 'All sections complete' };
 }
 
-// Next step block. It also holds the R to R / O to O choice, which comes before every other field.
-function NextStepCard({ step, ready, nodeType, error, onClick, onNodeType }) {
-  const choosing = !nodeType;
-  const Icon = ready ? Check : ArrowRight;
-  const body = (
-    <>
-      <span className="icon-tile bg-white text-brand transition-transform duration-200 group-hover:translate-x-1"><Icon size={18} aria-hidden="true" /></span>
+function NextStepCard({ step, ready, onClick }) {
+  return (
+    <a
+      href={`#${step.sectionId}`}
+      onClick={(e) => { e.preventDefault(); onClick(); }}
+      className="group mb-4 flex items-center gap-4 rounded border border-brand-line bg-next p-6 text-ink no-underline transition duration-200 hover:-translate-y-0.5 hover:shadow-bar max-md:p-4"
+    >
+      <span className="icon-tile bg-white text-brand transition-transform duration-200 group-hover:translate-x-1">{ready ? <Check size={18} aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}</span>
       <span className="min-w-0 flex-1">
         <span className="block text-xs font-semibold text-brand">Next step</span>
         <span className="block text-lg font-semibold">{step.title}</span>
         {step.text && <span className="block text-sub">{step.text}</span>}
       </span>
-    </>
-  );
-
-  return (
-    <div className={`mb-4 flex items-center gap-4 rounded border bg-next p-6 transition duration-200 max-md:flex-col max-md:items-stretch max-md:p-4 ${error ? 'border-bad' : 'border-brand-line'}`}>
-      {choosing
-        ? <div className="flex min-w-0 flex-1 items-center gap-4">{body}</div>
-        : <button type="button" onClick={onClick} className="group flex min-w-0 flex-1 items-center gap-4 text-left">{body}</button>}
-      <div role="radiogroup" aria-label="Transfer between" className="flex shrink-0 flex-col gap-1.5">
-        <span className="text-xs font-semibold text-sub">Transfer between <span className="text-bad">*</span></span>
-        <div className="flex gap-2">
-          {NODE_TYPES.map((n) => {
-            const selected = nodeType === n.value;
-            return (
-              <button
-                key={n.value}
-                type="button"
-                role="radio"
-                aria-checked={selected}
-                title={n.hint}
-                onClick={() => onNodeType(n.value)}
-                className={`btn min-w-[112px] max-md:flex-1 ${selected ? 'btn-primary' : `bg-white ${choosing ? 'animate-pop' : ''}`}`}
-              >
-                {selected && <Check size={16} aria-hidden="true" />}{n.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    </div>
+    </a>
   );
 }
 
@@ -145,11 +114,7 @@ export default function NewTransferPage({ crumbs, user, state, setState, onDraft
     if (nodeType === form.nodeType) return;
     const hadItems = form.from.commitmentItem || form.to.commitmentItem;
     setState((s) => ({ ...s, form: withNodeType(s.form, nodeType) }));
-    if (hadItems) notify(`Commitment items cleared. Pick ${nodeTypeLabel(nodeType)} items again.`);
-    if (!form.nodeType) {
-      setOpenSections((o) => ({ ...o, request: true }));
-      requestAnimationFrame(() => document.getElementById('section-request')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-    }
+    if (hadItems) notify(`Commitment items cleared. Pick ${nodeType} items again.`);
   };
   const setField = (field, value) => setState((s) => ({ ...s, form: { ...s.form, [field]: value } }));
   const setBlockField = (side, field, value) => setState((s) => ({ ...s, form: { ...s.form, [side]: withBlockField(s.form[side], field, value) } }));
@@ -208,7 +173,7 @@ export default function NewTransferPage({ crumbs, user, state, setState, onDraft
       transferDone={transferDone}
       nextHint={nextStep.railHint}
       summary={[
-        ['Transfer between', nodeTypeLabel(form.nodeType)],
+        ['Transfer node', nodeTypeLabel(form.nodeType)],
         ['Transfer type', transferType.type && `${transferType.type} department`],
         ['From', form.from.fundCenter],
         ['To', form.to.fundCenter],
@@ -222,8 +187,8 @@ export default function NewTransferPage({ crumbs, user, state, setState, onDraft
   return (
     <PageLayout
       crumbs={crumbs}
-      title="Create budget transfer request"
-      subtitle="Choose R to R or O to O, then complete the sections below."
+      title="Budget transfer request"
+      subtitle="Complete all sections below to move budget from one node to another."
       meta={<Pill><span className="h-2 w-2 rounded-full bg-[#12b76a]" />{draftId ? `Draft · ${draftId}` : 'Draft · not saved yet'}</Pill>}
       bodyClassName="grid items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)]"
       after={(
@@ -236,18 +201,12 @@ export default function NewTransferPage({ crumbs, user, state, setState, onDraft
       <aside className="sticky top-20 flex flex-col gap-3 max-lg:hidden" aria-label="Transfer progress">{rail}</aside>
 
       <div className="min-w-0">
-        <NextStepCard
-          step={nextStep}
-          ready={sectionsDone === 2}
-          nodeType={form.nodeType}
-          error={errors.nodeType}
-          onClick={goToNextStep}
-          onNodeType={chooseNodeType}
-        />
+        <NextStepCard step={nextStep} ready={sectionsDone === 2} onClick={goToNextStep} />
         <RequestDetailsSection
           form={form}
           errors={errors}
           setField={setField}
+          onNodeType={chooseNodeType}
           done={requestDone}
           transferType={transferType.type}
           postingInfo={postingInfo}

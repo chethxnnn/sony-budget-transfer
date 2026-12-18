@@ -26,8 +26,8 @@ export const FUND_CENTERS = [
 
 // Node type of a transfer (functional call, 18 Dec): R to R or O to O only, never across.
 export const NODE_TYPES = [
-  { value: 'R', label: 'R to R', hint: 'Commitment items starting with R' },
-  { value: 'O', label: 'O to O', hint: 'Commitment items starting with O' },
+  { value: 'R', label: 'R to R transfer' },
+  { value: 'O', label: 'O to O transfer' },
 ];
 
 // L items are hierarchy nodes. They stay in the data but are never offered on the screen.
