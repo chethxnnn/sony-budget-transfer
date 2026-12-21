@@ -1,15 +1,13 @@
 import { useMemo, useState } from 'react';
 import { ChevronDown, Search } from 'lucide-react';
-import { Dash, Pill, StatusPill } from '../components/Badges.jsx';
-import Collapse from '../components/Collapse.jsx';
 import DataTable from '../components/DataTable.jsx';
-import EmptyState from '../components/EmptyState.jsx';
-import FilterButtons from '../components/FilterButtons.jsx';
+import {
+  Collapse, Dash, EmptyState, FilterButtons, PageLayout, Pill, StatusPill,
+} from '../components/ui.jsx';
 import { PAGE_SIZE } from '../config/app.js';
-import PageLayout from '../layouts/PageLayout.jsx';
-import { MY_STATUS, myApprovalStatus } from '../services/approvalRules.js';
-import { formatAmount, formatDate } from '../services/format.js';
-import { pageOf, sortRows } from '../services/listHelpers.js';
+import {
+  formatAmount, formatDate, MY_STATUS, myApprovalStatus, pageOf, sortRows,
+} from '../services/rules.js';
 
 export const DEFAULT_INBOX_FILTERS = { status: '', query: '', sortKey: '', sortDir: 'asc', page: 1 };
 

@@ -1,16 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import EmptyState from './components/EmptyState.jsx';
 import Header from './components/Header.jsx';
-import { ToastProvider, useToast } from './components/Toast.jsx';
-import PageLayout from './layouts/PageLayout.jsx';
+import { EmptyState, PageLayout, ToastProvider, useToast } from './components/ui.jsx';
 import ApprovalsPage, { DEFAULT_INBOX_FILTERS, inboxFor } from './pages/ApprovalsPage.jsx';
 import DashboardPage, { DEFAULT_DASHBOARD_FILTERS } from './pages/DashboardPage.jsx';
 import NewTransferPage from './pages/NewTransferPage.jsx';
 import TransferDetailPage from './pages/TransferDetailPage.jsx';
-import { MY_STATUS, notificationsFor } from './services/approvalRules.js';
+import { deleteDrafts, listDrafts, listTransfers } from './services/api.js';
+import { formStateFromDraft, MY_STATUS, newFormState, notificationsFor } from './services/rules.js';
 import { loadSession } from './services/sessionService.js';
-import { formStateFromDraft, newFormState } from './services/transferRules.js';
-import { deleteDrafts, listDrafts, listTransfers } from './services/transferService.js';
 
 // Hash routes: #/transfers, #/transfers/:id, #/new for requesters; #/approvals, #/approvals/:id for approvers.
 const listPathFor = (user) => (user.isApprover ? 'approvals' : 'transfers');

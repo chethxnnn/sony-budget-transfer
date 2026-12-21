@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { Bell, CircleHelp, LogOut, Menu as MenuIcon } from 'lucide-react';
 import { LOGOUT_URL } from '../config/app.js';
-import { initials } from '../services/format.js';
-import { useDismiss } from './useDismiss.js';
+import { initials } from '../services/rules.js';
+import { useDismiss } from './ui.jsx';
 
 const iconButton = 'relative grid h-10 w-10 place-items-center rounded text-white transition-colors duration-200 hover:bg-white/10 aria-expanded:bg-white/10';
 const menuItem = 'flex w-full items-start gap-2 px-4 py-2.5 text-left transition-colors duration-150 hover:bg-brand-tint hover:text-brand';

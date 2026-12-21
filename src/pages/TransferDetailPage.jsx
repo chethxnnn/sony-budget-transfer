@@ -1,16 +1,13 @@
 import { forwardRef, useEffect, useRef, useState } from 'react';
 import { FileDown, History } from 'lucide-react';
-import { Pill, StatusPill } from '../components/Badges.jsx';
-import Field, { inputClass, PostingInfo, ReadValue } from '../components/Field.jsx';
 import Picker from '../components/Picker.jsx';
-import Section from '../components/Section.jsx';
-import { useToast } from '../components/Toast.jsx';
-import { HistoryList, Stepper, WorkflowPanel } from '../components/Workflow.jsx';
-import PageLayout from '../layouts/PageLayout.jsx';
-import { STATUS, workflowOf } from '../services/approvalRules.js';
-import { formatAmount, formatCurrency } from '../services/format.js';
-import { nodeTypeLabel, nodeTypeOfItem, postingInfoFor } from '../services/masterDataService.js';
-import { decideTransfer } from '../services/transferService.js';
+import {
+  Field, HistoryList, inputClass, PageLayout, Pill, PostingInfo, ReadValue, Section, StatusPill, Stepper, useToast, WorkflowPanel,
+} from '../components/ui.jsx';
+import { decideTransfer, nodeTypeLabel, nodeTypeOfItem, postingInfoFor } from '../services/api.js';
+import {
+  formatAmount, formatCurrency, STATUS, workflowOf,
+} from '../services/rules.js';
 
 const ALL_CLOSED = { summary: false, years: false, decision: false };
 const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;

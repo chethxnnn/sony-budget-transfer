@@ -1,7 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
-import { useDismiss } from './useDismiss.js';
-import { inputClass } from './Field.jsx';
+import { inputClass, useDismiss } from './ui.jsx';
 
 // One dropdown for the whole app.
 // mode="select": pick from a fixed list (typing filters when the list is long).

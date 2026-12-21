@@ -1,21 +1,16 @@
 import { useMemo, useState } from 'react';
 import { ChevronDown, Download, Eye, Pencil, Search, Trash2, X } from 'lucide-react';
-import { Dash, Pill, StatusPill, TypePill } from '../components/Badges.jsx';
-import Collapse from '../components/Collapse.jsx';
-import ConfirmDialog from '../components/ConfirmDialog.jsx';
 import DataTable from '../components/DataTable.jsx';
-import EmptyState from '../components/EmptyState.jsx';
-import FilterButtons from '../components/FilterButtons.jsx';
 import Picker from '../components/Picker.jsx';
-import { useToast } from '../components/Toast.jsx';
-import { PAGE_SIZE } from '../config/app.js';
-import PageLayout from '../layouts/PageLayout.jsx';
-import { STATUS } from '../services/approvalRules.js';
-import { formatAmount, formatDate, plural } from '../services/format.js';
 import {
-  downloadTransfersCsv, matchesSearch, pageOf, rowFromDraft, rowFromTransfer, SORT_OPTIONS, sortRows,
-} from '../services/listHelpers.js';
-import { DEPARTMENTS } from '../services/masterDataService.js';
+  Collapse, ConfirmDialog, Dash, EmptyState, FilterButtons, PageLayout, Pill, StatusPill, TypePill, useToast,
+} from '../components/ui.jsx';
+import { PAGE_SIZE } from '../config/app.js';
+import { DEPARTMENTS } from '../services/api.js';
+import {
+  downloadTransfersCsv, formatAmount, formatDate, matchesSearch, pageOf, plural, rowFromDraft, rowFromTransfer, SORT_OPTIONS,
+  sortRows, STATUS,
+} from '../services/rules.js';
 
 export const DEFAULT_DASHBOARD_FILTERS = { status: '', department: '', type: '', query: '', sortKey: 'date', sortDir: 'desc', page: 1 };
 

@@ -1,4 +1,4 @@
-import { departmentHeadByName } from './approvalRules.js';
+import { departmentHeadByName } from './rules.js';
 
 const displayName = (user) =>
   user?.displayName || [user?.firstname, user?.lastname].filter(Boolean).join(' ') || user?.name || user?.email || '';
